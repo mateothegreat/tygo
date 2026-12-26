@@ -535,6 +535,62 @@ export interface Foo {
 }
 ```
 
+### Snake case
+
+For untagged fields, `flavor: "snake"` converts Go field names to snake_case. Fields with `json` or `yaml` tags keep their tag name unchanged.
+
+```yaml
+packages:
+  - path: "github.com/my/package"
+    flavor: "snake"
+```
+
+```go
+// Golang input
+type Account struct {
+	UserID     string
+	HTTPServer string
+	Tagged     string `json:"TaggedName"`
+}
+```
+
+```typescript
+// Typescript output
+export interface Account {
+  user_id: string;
+  http_server: string;
+  TaggedName: string;
+}
+```
+
+### Camel case
+
+For untagged fields, `flavor: "camel"` converts Go field names to camelCase. Tag names from `json` or `yaml` tags are also converted to camelCase.
+
+```yaml
+packages:
+  - path: "github.com/my/package"
+    flavor: "camel"
+```
+
+```go
+// Golang input
+type Account struct {
+	UserID     string
+	HTTPServer string
+	Tagged     string `json:"tagged_name"`
+}
+```
+
+```typescript
+// Typescript output
+export interface Account {
+  userId: string;
+  httpServer: string;
+  taggedName: string;
+}
+```
+
 ## Related projects
 
 - [**typescriptify-golang-structs**](https://github.com/tkrajina/typescriptify-golang-structs): Probably the most popular choice. The downside of this package is that it relies on reflection rather than parsing, which means that certain things can't be kept such as comments without adding a bunch of tags to your structs. The CLI generates a Go file which is then executed and reflected on. The library requires you to manually specify all types that should be converted.

@@ -17,7 +17,32 @@ var (
 	backquoteEscapeRegexp = regexp.MustCompile(`([$\\])`)
 	octalPrefixRegexp     = regexp.MustCompile(`^0[0-7]`)
 	unicode8Regexp        = regexp.MustCompile(`\\\\|\\U[\da-fA-F]{8}`)
+	snakeAcronymRegexp    = regexp.MustCompile(`([A-Z]+)([A-Z][a-z])`)
+	snakeBoundaryRegexp   = regexp.MustCompile(`([a-z0-9])([A-Z])`)
 )
+
+// toSnakeCase converts a Go identifier such as `UserID` or `HTTPServer` to snake_case (`user_id`, `http_server`).
+func toSnakeCase(s string) string {
+	s = snakeAcronymRegexp.ReplaceAllString(s, "${1}_${2}")
+	s = snakeBoundaryRegexp.ReplaceAllString(s, "${1}_${2}")
+	return strings.ToLower(s)
+}
+
+// toCamelCase converts a Go identifier such as `UserID` or `HTTPServer` to camelCase (`userId`, `httpServer`).
+func toCamelCase(s string) string {
+	words := strings.Split(toSnakeCase(s), "_")
+	var b strings.Builder
+	for _, w := range words {
+		if w == "" {
+			continue
+		}
+		if b.Len() > 0 {
+			w = strings.ToUpper(w[:1]) + w[1:]
+		}
+		b.WriteString(w)
+	}
+	return b.String()
+}
 
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table
 var jsNumberOperatorPrecedence = map[token.Token]int{
@@ -349,11 +374,18 @@ func (g *PackageGenerator) writeStructFields(s *strings.Builder, fields []*ast.F
 			}
 
 			if len(name) == 0 {
-				if g.conf.Flavor == "yaml" {
+				switch g.conf.Flavor {
+				case "yaml":
 					name = strings.ToLower(fieldName)
-				} else {
+				case "snake":
+					name = toSnakeCase(fieldName)
+				case "camel":
+					name = toCamelCase(fieldName)
+				default:
 					name = fieldName
 				}
+			} else if g.conf.Flavor == "camel" {
+				name = toCamelCase(name)
 			}
 
 			if g.PreserveTypeComments() {

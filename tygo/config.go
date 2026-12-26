@@ -7,10 +7,12 @@ import (
 	"strings"
 )
 
-const defaultOutputFilename = "index.ts"
-const defaultFallbackType = "any"
-const defaultPreserveComments = "default"
-const defaultEnumStyle = "const"
+const (
+	defaultOutputFilename   = "index.ts"
+	defaultFallbackType     = "any"
+	defaultPreserveComments = "default"
+	defaultEnumStyle        = "const"
+)
 
 type PackageConfig struct {
 	// The package path just like you would import it in Go
@@ -41,9 +43,12 @@ type PackageConfig struct {
 	FallbackType string `yaml:"fallback_type"`
 
 	// Flavor defines what the key names of the output types will look like.
-	// Supported values: "default", "" (same as "default"), "yaml".
+	// Supported values: "default", "" (same as "default"), "yaml", "snake", "camel".
 	// In "default" mode, `json` and `yaml` tags are respected, but otherwise keys are unchanged.
 	// In "yaml" mode, keys are lowercased to emulate gopkg.in/yaml.v2.
+	// In "snake" mode, untagged field names are converted to snake_case (e.g. `UserID` becomes `user_id`).
+	// In "camel" mode, untagged field names and tag names are converted to camelCase (e.g. `UserID` becomes `userId`).
+	// In all other modes, tag names are never transformed.
 	Flavor string `yaml:"flavor"`
 
 	// PreserveComments is an option to preserve comments in the generated TypeScript output.
@@ -107,6 +112,10 @@ func normalizeFlavor(flavor string) (string, error) {
 		return "default", nil
 	case "yaml":
 		return "yaml", nil
+	case "snake":
+		return "snake", nil
+	case "camel":
+		return "camel", nil
 	default:
 		return "", fmt.Errorf("unsupported flavor: %s", flavor)
 	}

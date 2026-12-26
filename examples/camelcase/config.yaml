@@ -1,0 +1,3 @@
+packages:
+  - path: "github.com/gzuidhof/tygo/examples/camelcase"
+    flavor: "camel"

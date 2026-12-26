@@ -59,5 +59,7 @@ packages:
     exclude_files:
       - "excluded.go"
   - path: "github.com/gzuidhof/tygo/examples/rune"
+  - path: "github.com/gzuidhof/tygo/examples/snake"
+    flavor: "snake"
 
   - path: "github.com/gzuidhof/tygo/examples/globalconfig"
