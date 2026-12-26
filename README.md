@@ -9,7 +9,7 @@ It preserves comments, understands constants and also supports non-struct `type`
 ## Installation
 
 ```shell
-go install github.com/gzuidhof/tygo@latest
+go install github.com/mateothegreat/tygo@latest
 ```
 
 ## Example
@@ -104,7 +104,7 @@ Create a file `tygo.yaml` in which you specify which packages are to be converte
 
 ```yaml
 packages:
-  - path: "github.com/gzuidhof/tygo/examples/bookstore"
+  - path: "github.com/mateothegreat/tygo/examples/bookstore"
     type_mappings:
       time.Time: "string /* RFC3339 */"
       null.String: "null | string"
@@ -127,7 +127,7 @@ The output Typescript file will be next to the Go source files.
 config := &tygo.Config{
   Packages: []*tygo.PackageConfig{
       &tygo.PackageConfig{
-          Path: "github.com/gzuidhof/tygo/examples/bookstore",
+          Path: "github.com/mateothegreat/tygo/examples/bookstore",
       },
   },
 }
@@ -356,10 +356,7 @@ export interface OptionalPtr {
 }
 
 export interface Other<T extends number /* int */>
-  extends Base,
-    Base2<T>,
-    Partial<OptionalPtr>,
-    external.AnotherStruct {
+  extends Base, Base2<T>, Partial<OptionalPtr>, external.AnotherStruct {
   other_value: string;
 }
 ```
@@ -390,7 +387,7 @@ export interface ABCD<
   A extends string,
   B extends string,
   C extends UnionType,
-  D extends number /* int64 */ | boolean
+  D extends number /* int64 */ | boolean,
 > {
   a: A;
   b: B;
@@ -439,7 +436,10 @@ export enum Status {
 export const StatusActive = "active";
 export const StatusInactive = "inactive";
 export const StatusPending = "pending";
-export type Status = typeof StatusActive | typeof StatusInactive | typeof StatusPending;
+export type Status =
+  | typeof StatusActive
+  | typeof StatusInactive
+  | typeof StatusPending;
 ```
 
 **Numeric Enums with iota:**
@@ -468,7 +468,10 @@ export enum Priority {
 export const PriorityLow = 0;
 export const PriorityMedium = 1;
 export const PriorityHigh = 2;
-export type Priority = typeof PriorityLow | typeof PriorityMedium | typeof PriorityHigh;
+export type Priority =
+  | typeof PriorityLow
+  | typeof PriorityMedium
+  | typeof PriorityHigh;
 ```
 
 **Mixed Const Blocks:**
