@@ -5,8 +5,8 @@ import (
 	"log"
 	"os"
 
-	"github.com/gzuidhof/tygo/config"
-	"github.com/gzuidhof/tygo/tygo"
+	"github.com/mateothegreat/tygo/config"
+	"github.com/mateothegreat/tygo/tygo"
 	"github.com/spf13/cobra"
 )
 

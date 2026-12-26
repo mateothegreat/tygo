@@ -1,7 +1,7 @@
 // This example is here to reproduce Github issue #26
 // Directive comments should not be output.
 //
-// See https://github.com/gzuidhof/tygo/issues/26
+// See https://github.com/mateothegreat/tygo/issues/26
 package directive
 
 // Comment above a directive
@@ -26,6 +26,8 @@ const (
 	RepoIndexerTypeStats // 1
 )
 
-const A = "a"
-const B = "a"
-const C = "c"
+const (
+	A = "a"
+	B = "a"
+	C = "c"
+)
